@@ -34,6 +34,12 @@ from src.database import (
 )
 from src.dsa_heap import calculate_rssi
 
+def style_apply_map(styler, func, subset=None):
+    """Compatible with both older Pandas (applymap) and modern Pandas >= 2.1 (map)."""
+    if hasattr(styler, "map"):
+        return styler.map(func, subset=subset)
+    return styler.applymap(func, subset=subset)
+
 # Configure page
 st.set_page_config(
     page_title="GPS & Indoor Position Estimator",
@@ -403,18 +409,17 @@ with tab_map:
 
     df_meas = pd.DataFrame(table_rows)
     
-    st.dataframe(
-        df_meas.style.applymap(
-            lambda v: "background-color: #1f3a2b; color: #7ee787;" if v == "Selected in Top-k" else "color: #8b949e;", 
-            subset=["Status"]
-        ).format({
-            "True Distance (m)": "{:.2f}",
-            "Measured Distance (m)": "{:.2f}",
-            "Measurement Error |r - d| (m)": "{:.2f}",
-            "Signal Strength (dBm)": "{:.1f}"
-        }),
-        use_container_width=True
-    )
+    styled_meas = style_apply_map(
+        df_meas.style,
+        lambda v: "background-color: #1f3a2b; color: #7ee787;" if v == "Selected in Top-k" else "color: #8b949e;", 
+        subset=["Status"]
+    ).format({
+        "True Distance (m)": "{:.2f}",
+        "Measured Distance (m)": "{:.2f}",
+        "Measurement Error |r - d| (m)": "{:.2f}",
+        "Signal Strength (dBm)": "{:.1f}"
+    })
+    st.dataframe(styled_meas, use_container_width=True)
 
 # =========================================================================
 # TAB 2: LINEAR ALGEBRA DEEP-DIVE (7 STEP EXPANDABLE BREAKDOWN)
@@ -605,17 +610,16 @@ with tab_dsa:
     
     dsa_df = dsa_df.sort_values(by="Signal Strength RSSI (dBm)", ascending=False)
     
-    st.dataframe(
-        dsa_df.style.applymap(
-            lambda v: "background-color: #1f3a2b; color: #7ee787;" if v is True else "color: #8b949e;", 
-            subset=["Selected in Top-k"]
-        ).format({
-            "True Distance (m)": "{:.2f}",
-            "Measured Distance (m)": "{:.2f}",
-            "Signal Strength RSSI (dBm)": "{:.1f}"
-        }),
-        use_container_width=True
-    )
+    styled_dsa = style_apply_map(
+        dsa_df.style,
+        lambda v: "background-color: #1f3a2b; color: #7ee787;" if v is True else "color: #8b949e;", 
+        subset=["Selected in Top-k"]
+    ).format({
+        "True Distance (m)": "{:.2f}",
+        "Measured Distance (m)": "{:.2f}",
+        "Signal Strength RSSI (dBm)": "{:.1f}"
+    })
+    st.dataframe(styled_dsa, use_container_width=True)
     
     st.caption("ℹ️ **Practical Note:** While a higher RSSI generally indicates closer proximity, environmental reflections (multipath fading) mean the highest RSSI does not guarantee zero distance error. This is precisely why Overdetermined Least Squares is required to reconcile multiple beacons.")
 
@@ -809,12 +813,13 @@ with tab_db:
             })
 
         df_display = pd.DataFrame(formatted_list)
-        st.dataframe(
-            df_display.drop(columns=["Full Session ID"]).style.applymap(
-                lambda v: "color: #3fb950;" if "Yes" in str(v) else "", subset=["Orthogonal"]
-            ),
-            use_container_width=True
+        df_to_style = df_display.drop(columns=["Full Session ID"])
+        styled_db = style_apply_map(
+            df_to_style.style,
+            lambda v: "color: #3fb950;" if "Yes" in str(v) else "", 
+            subset=["Orthogonal"]
         )
+        st.dataframe(styled_db, use_container_width=True)
 
         st.markdown("---")
         st.markdown("#### 🔍 Inspect Individual Simulation Session")
