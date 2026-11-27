@@ -121,7 +121,7 @@ if "custom_beacons" not in st.session_state:
     ]
 
 # ----------------- APP HEADER -----------------
-st.title("📍 GPS & Indoor Position Estimator")
+st.title(" GPS & Indoor Position Estimator")
 st.caption("Linear Algebra & Data Structures Final Project • Overdetermined Least Squares, Orthogonal Projection & Max-Heap Selection")
 
 # ----------------- SIDEBAR: CONTROLS & BEACON LAYOUT -----------------
@@ -153,7 +153,7 @@ elif layout_mode == "Custom Layout (Interactive Editor)":
     st.sidebar.subheader("🛠️ Custom Beacon Editor")
     
     # Custom beacon management
-    with st.sidebar.expander("➕ Add / Manage Beacons", expanded=True):
+    with st.sidebar.expander(" Add / Manage Beacons", expanded=True):
         col_bn1, col_bn2, col_bn3 = st.columns([2, 1.5, 1.5])
         with col_bn1:
             new_b_name = st.text_input("Name", value=f"Beacon_{len(st.session_state.custom_beacons)+1}")
@@ -295,11 +295,11 @@ with m_col4:
 
 # ----------------- MAIN TABS -----------------
 tab_map, tab_math, tab_dsa, tab_curves, tab_db = st.tabs([
-    "🗺️ 2D Positioning Map", 
-    "📐 Linear Algebra Deep-Dive", 
-    "⚡ DSA Heap & Signal Strength", 
-    "📈 Error vs. Beacons Analysis", 
-    "💾 SQLite Database Explorer"
+    " 2D Positioning Map", 
+    " Linear Algebra Deep-Dive", 
+    " DSA Heap & Signal Strength", 
+    " Error vs. Beacons Analysis", 
+    " SQLite Database Explorer"
 ])
 
 # =========================================================================
