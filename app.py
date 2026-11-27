@@ -367,7 +367,7 @@ with tab_map:
         plt.close()
 
     with col_map_info:
-        st.markdown("### 📋 Simulation Summary")
+        st.markdown("###  Simulation Summary")
         st.markdown(f"""
         - **Total Available Beacons:** `{total_available_beacons}`
         - **Selected Beacons ($k$):** `{k_beacons}` (via Max-Heap)
@@ -387,7 +387,7 @@ with tab_map:
 
     # Measurement Table below the Map
     st.markdown("---")
-    st.subheader("📊 Individual Beacon Measurements")
+    st.subheader(" Individual Beacon Measurements")
     st.caption("Distances, simulated noise, and signal strength for all beacons in the room.")
     
     table_rows = []
