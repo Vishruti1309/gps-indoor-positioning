@@ -1,19 +1,9 @@
-"""
-Professional Interactive Web Application for GPS & Indoor Position Estimator
------------------------------------------------------------------------------
-Comprehensive Linear Algebra & DSA positioning simulator dashboard.
-Features:
-1. 2D Map with dark-theme styling, custom and preset beacon placement, and distance circles.
-2. Result metrics with tooltips and measurement table.
-3. 7-step expandable Linear Algebra breakdown with exact live matrices.
-4. DSA Max-Heap analysis with path loss model and complexity breakdown.
-5. Monte Carlo Error vs. Beacons and Error vs. Noise analysis with CSV export.
-6. SQLite Database Explorer with search, filtering, session inspection, and CSV export.
-"""
-
 import streamlit as st
 import numpy as np
 import matplotlib.pyplot as plt
+
+
+
 import os
 import sys
 import pandas as pd
@@ -190,7 +180,7 @@ total_available_beacons = len(active_beacons)
 
 # 2. True Position Controls
 st.sidebar.markdown("---")
-st.sidebar.subheader("🎯 True Target Position")
+st.sidebar.subheader(" True Target Position")
 true_x = st.sidebar.slider("True X (m)", min_value=1.0, max_value=19.0, value=10.0, step=0.5, help="Ground truth X coordinate of mobile phone.")
 true_y = st.sidebar.slider("True Y (m)", min_value=1.0, max_value=19.0, value=10.0, step=0.5, help="Ground truth Y coordinate of mobile phone.")
 
@@ -221,14 +211,14 @@ noise_std = st.sidebar.slider(
 st.sidebar.markdown("---")
 col_btn1, col_btn2 = st.sidebar.columns(2)
 with col_btn1:
-    if st.button("▶️ Generate", help="Run positioning calculation with current settings", use_container_width=True):
+    if st.button(" Generate", help="Run positioning calculation with current settings", use_container_width=True):
         st.session_state.sim_run_count += 1
 with col_btn2:
-    if st.button("🎲 Resample", help="Generate a new random noise realization", use_container_width=True):
+    if st.button(" Resample", help="Generate a new random noise realization", use_container_width=True):
         st.session_state.seed = int(np.random.randint(1, 999999))
         st.session_state.sim_run_count += 1
 
-if st.sidebar.button("🔄 Reset Defaults", help="Reset noise and parameters to default values", use_container_width=True):
+if st.sidebar.button(" Reset Defaults", help="Reset noise and parameters to default values", use_container_width=True):
     st.session_state.seed = 42
     st.session_state.custom_beacons = [
         ("Beacon_1", 3.0, 3.0), ("Beacon_2", 17.0, 3.0),
@@ -237,7 +227,7 @@ if st.sidebar.button("🔄 Reset Defaults", help="Reset noise and parameters to 
     ]
     st.rerun()
 
-save_db_toggle = st.sidebar.checkbox("💾 Save Run to SQLite Database", value=True, help="Automatically store simulation run and measurements in positioning.db")
+save_db_toggle = st.sidebar.checkbox(" Save Run to SQLite Database", value=True, help="Automatically store simulation run and measurements in positioning.db")
 
 # ----------------- RUN CURRENT SIMULATION -----------------
 sim = PositioningSimulator(beacons=active_beacons, true_position=(true_x, true_y))
